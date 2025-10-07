@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz de Direito Constitucional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .quiz-container {
+            max-width: 800px;
+            margin: auto;
+        }
+        .question-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: all 0.3s ease-in-out;
+        }
+        .option-btn {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border: 1px solid #D1D5DB;
+            border-radius: 8px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+        .option-btn:hover {
+            background-color: #F3F4F6;
+        }
+        .option-btn.selected {
+            border-color: #3B82F6;
+            background-color: #DBEAFE;
+        }
+        .option-btn.correct {
+            border-color: #10B981;
+            background-color: #D1FAE5;
+            color: #065F46;
+        }
+        .option-btn.incorrect {
+            border-color: #EF4444;
+            background-color: #FEE2E2;
+            color: #991B1B;
+        }
+        .feedback {
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+        .feedback.correct-feedback {
+            background-color: #D1FAE5;
+            border-left: 4px solid #10B981;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="quiz-container p-4 md:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-900">Quiz de Direito Constitucional</h1>
+            <p class="text-lg text-gray-600 mt-2">Questões 81 a 150</p>
+        </header>
+
+        <div id="quiz"></div>
+
+        <div id="results-container" class="hidden mt-8 p-6 bg-white rounded-lg shadow-md text-center">
+            <h2 class="text-2xl font-bold mb-4">Resultado Final</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-lg">
+                <div class="p-4 bg-green-100 rounded-lg">
+                    <p class="font-semibold text-green-800">Acertos:</p>
+                    <p id="correct-count" class="text-2xl font-bold text-green-600">0</p>
+                </div>
+                <div class="p-4 bg-red-100 rounded-lg">
+                    <p class="font-semibold text-red-800">Erros:</p>
+                    <p id="incorrect-count" class="text-2xl font-bold text-red-600">0</p>
+                </div>
+                <div class="p-4 bg-blue-100 rounded-lg">
+                    <p class="font-semibold text-blue-800">Percentual:</p>
+                    <p id="percentage" class="text-2xl font-bold text-blue-600">0%</p>
+                </div>
+            </div>
+            <button onclick="restartQuiz()" class="mt-6 bg-blue-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-blue-700 transition-colors">
+                Recomeçar Quiz
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                questionNumber: 81,
+                question: "A aquisição da estabilidade no serviço público, para servidores nomeados para cargo de provimento efetivo, ocorre após um determinado período de efetivo exercício e o cumprimento de outra condição. Conforme o Art. 41, caput e § 4º, da Constituição Federal, esses requisitos são:",
+                options: [
+                    "2 anos de efetivo exercício e aprovação em estágio probatório.",
+                    "3 anos de efetivo exercício e aprovação em avaliação especial de desempenho por comissão instituída para essa finalidade.",
+                    "3 anos de efetivo exercício, sendo a estabilidade automática após esse período.",
+                    "5 anos de efetivo exercício e ausência de penalidades administrativas.",
+                    "2 anos de efetivo exercício e aprovação em curso de formação específico.",
+                    "3 anos de efetivo exercício e aprovação em avaliação periódica de desempenho."
+                ],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 41, caput e § 4º, da Constituição Federal.",
+                    transcricao: `<b>Art. 41</b> SÃO ESTÁVEIS APÓS 3 ANOS de EFETIVO EXERCÍCIO os servidores nomeados para cargo de PROVIMENTO EFETIVO em virtude de concurso público. <br><b>§ 4º</b> Como condição para a aquisição da estabilidade, é OBRIGATÓRIA a AVALIAÇÃO ESPECIAL de desempenho por COMISSÃO instituída para essa finalidade.`,
+                    pagina: "54",
+                    justificativa: "A Constituição estabelece duas condições cumulativas para a aquisição da estabilidade: 1) o cumprimento de 3 anos de efetivo exercício no cargo; e 2) a aprovação em uma avaliação especial de desempenho realizada por uma comissão instituída para essa finalidade."
+                }
+            },
+            {
+                questionNumber: 82,
+                question: "Além da sentença judicial transitada em julgado e do processo administrativo com ampla defesa, o servidor público estável poderá perder o cargo mediante outro procedimento. Conforme o Art. 41, § 1º, III, da Constituição Federal, esse procedimento é:",
+                options: [
+                    "A avaliação periódica de desempenho, na forma de lei complementar, assegurada ampla defesa.",
+                    "A decisão discricionária da autoridade superior, por motivo de conveniência e oportunidade.",
+                    "O resultado de um processo de sindicância sumária, sem necessidade de ampla defesa.",
+                    "A reprovação em curso de aperfeiçoamento obrigatório.",
+                    "A avaliação de desempenho realizada anualmente pelo chefe imediato.",
+                    "O inquérito civil conduzido pelo Ministério Público."
+                ],
+                correctAnswer: 0,
+                feedback: {
+                    letra: "A",
+                    artigo: "Art. 41, § 1º, III, da Constituição Federal.",
+                    transcricao: `<b>III -</b> Mediante procedimento de AVALIAÇÃO PERIÓDICA de desempenho, na forma de LEI COMPLEMENTAR, assegurada ampla defesa.`,
+                    pagina: "54",
+                    justificativa: "O Art. 41, § 1º, prevê as hipóteses em que um servidor estável pode perder o cargo. Além da sentença judicial e do processo administrativo, o inciso III estabelece a possibilidade de perda do cargo mediante um procedimento de avaliação periódica de desempenho, que deve ser regulamentado por lei complementar e garantir ampla defesa ao servidor."
+                }
+            },
+             {
+                questionNumber: 83,
+                question: "O Art. 40, § 1º, II, da Constituição Federal, trata da aposentadoria compulsória dos servidores públicos. A idade para essa modalidade de aposentadoria é de:",
+                options: [
+                    "65 anos, para homens, e 62 anos, para mulheres.",
+                    "70 anos, com proventos integrais.",
+                    "70 anos de idade, ou aos 75 anos de idade, na forma de lei complementar, com proventos proporcionais ao tempo de contribuição.",
+                    "75 anos, para todos os servidores, com proventos integrais.",
+                    "65 anos, com proventos proporcionais, independentemente de lei complementar.",
+                    "A idade definida em lei ordinária de cada ente federativo, não havendo um limite constitucional fixo."
+                ],
+                correctAnswer: 2,
+                feedback: {
+                    letra: "C",
+                    artigo: "Art. 40, § 1º, II, da Constituição Federal.",
+                    transcricao: `<b>II -</b> COMPULSORIAMENTE, com proventos PROPORCIONAIS ao TEMPO DE CONTRIBUIÇÃO, aos 70 ANOS de idade, ou aos 75 ANOS de idade, na forma de LEI COMPLEMENTAR;`,
+                    pagina: "39",
+                    justificativa: "A aposentadoria compulsória ocorre, com proventos proporcionais ao tempo de contribuição, aos 70 anos de idade. A Constituição também prevê a possibilidade de a idade ser estendida para 75 anos, mas isso depende da regulamentação por uma lei complementar."
+                }
+            },
+            {
+                questionNumber: 84,
+                question: "Para os ocupantes do cargo de professor que comprovem tempo de efetivo exercício das funções de magistério na educação infantil e no ensino fundamental e médio, a Constituição Federal prevê uma redução na idade mínima para aposentadoria. De acordo com o Art. 40, § 5º, essa redução é de:",
+                options: ["3 anos.", "5 anos.", "7 anos.", "10 anos.", "2 anos.", "A ser definida em lei complementar, sem um valor fixo na Constituição."],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 40, § 5º, da Constituição Federal.",
+                    transcricao: `<b>§ 5º</b> Os ocupantes do cargo de PROFESSOR terão idade MÍNIMA REDUZIDA em 5 ANOS em relação às idades decorrentes da aplicação do disposto no inciso III do § 1º, DESDE QUE comprovem tempo de efetivo exercício das funções de magistério na educação infantil e no ensino fundamental e médio fixado em LEI COMPLEMENTAR do respectivo ENTE federativo.`,
+                    pagina: "44, 39",
+                    justificativa: "A Constituição concede aos professores que atuam na educação infantil, fundamental e médio uma redução na idade mínima para aposentadoria voluntária. Essa redução é de 5 anos em relação às idades gerais (62 para mulheres e 65 para homens, no âmbito da União)."
+                }
+            },
+            {
+                questionNumber: 85,
+                question: "A Constituição Federal veda a percepção de mais de uma aposentadoria à conta de regime próprio de previdência social. No entanto, o Art. 40, § 6º, estabelece uma ressalva para essa vedação, que se aplica às aposentadorias decorrentes de:",
+                options: [
+                    "Cargos em comissão.",
+                    "Cargos eletivos.",
+                    "Cargos acumuláveis na forma da Constituição.",
+                    "Funções de confiança.",
+                    "Cargos de Ministro de Estado.",
+                    "Contratos temporários."
+                ],
+                correctAnswer: 2,
+                feedback: {
+                    letra: "C",
+                    artigo: "Art. 40, § 6º, da Constituição Federal.",
+                    transcricao: `<b>§ 6º</b> RESSALVADAS as aposentadorias decorrentes dos CARGOS ACUMULÁVEIS na forma desta Constituição, é VEDADA a percepção de MAIS DE UMA aposentadoria à conta de REGIME PRÓPRIO de previdência social, APLICANDO-SE OUTRAS vedações, regras e condições para a acumulação de benefícios previdenciários estabelecidas no REGIME GERAL DE PREVIDÊNCIA SOCIAL.`,
+                    pagina: "43",
+                    justificativa: "A regra geral é a proibição de acumular mais de uma aposentadoria pelo Regime Próprio de Previdência Social (RPPS). A única ressalva expressa na Constituição é para as aposentadorias que decorrem dos cargos que a própria Constituição permite acumular (como dois cargos de professor, por exemplo)."
+                }
+            },
+            {
+                questionNumber: 86,
+                question: "O tempo de contribuição federal, estadual, distrital ou municipal será contado para um fim específico, e o tempo de serviço correspondente será contado para outro. Conforme o Art. 40, § 9º, da Constituição Federal, o tempo de contribuição e o tempo de serviço serão contados, respectivamente, para fins de:",
+                options: [
+                    "Aposentadoria e disponibilidade.",
+                    "Disponibilidade e aposentadoria.",
+                    "Aposentadoria e promoção por merecimento.",
+                    "Aposentadoria e licença-prêmio.",
+                    "Disponibilidade e progressão na carreira.",
+                    "Aposentadoria e adicionais por tempo de serviço."
+                ],
+                correctAnswer: 0,
+                feedback: {
+                    letra: "A",
+                    artigo: "Art. 40, § 9º, da Constituição Federal.",
+                    transcricao: `<b>§ 9º</b> O TEMPO DE CONTRIBUIÇÃO Federal, Estadual, Distrital ou Municipal será contado para fins de APOSENTADORIA, observado o disposto nos §§ 9º e 9º-A do art. 201, e o TEMPO DE SERVIÇO correspondente será contado para fins de DISPONIBilidade.`,
+                    pagina: "45",
+                    justificativa: "A Constituição faz uma distinção clara: o tempo de contribuição (período em que o servidor efetivamente contribuiu para a previdência) é contado para fins de aposentadoria. Já o tempo de serviço (período de efetivo exercício) é contado para fins de disponibilidade."
+                }
+            },
+            {
+                questionNumber: 87,
+                question: "O Art. 40, § 13, da Constituição Federal, determina que certos agentes públicos estão vinculados ao Regime Geral de Previdência Social (RGPS). Assinale a alternativa que apresenta um agente público sujeito a essa regra.",
+                options: [
+                    "Servidor público titular de cargo efetivo.",
+                    "Juiz de Direito.",
+                    "Agente público ocupante, exclusivamente, de cargo em comissão.",
+                    "Promotor de Justiça.",
+                    "Desembargador de Tribunal de Justiça.",
+                    "Servidor público estável."
+                ],
+                correctAnswer: 2,
+                feedback: {
+                    letra: "C",
+                    artigo: "Art. 40, § 13, da Constituição Federal.",
+                    transcricao: `<b>§ 13.</b> APLICA-SE ao AGENTE PÚBLICO ocupante, EXCLUSIVAMENTE, de CARGO EM COMISSÃO declarado em lei de livre nomeação e exoneração, de outro cargo temporário, INCLUSIVE mandato eletivo, ou de emprego público, o REGIME GERAL DE PREVIDÊNCIA SOCIAL.`,
+                    pagina: "46, 38",
+                    justificativa: "O Regime Próprio de Previdência Social (RPPS) é destinado aos servidores titulares de cargo efetivo. O § 13 especifica que os agentes públicos que ocupam exclusivamente cargos em comissão, cargos temporários, mandatos eletivos (sem vínculo efetivo anterior) ou empregos públicos são vinculados ao Regime Geral de Previdência Social (RGPS)."
+                }
+            },
+            {
+                questionNumber: 88,
+                question: "O servidor titular de cargo efetivo que tenha completado as exigências para a aposentadoria voluntária e opte por permanecer em atividade poderá fazer jus a um abono de permanência. Conforme o Art. 40, § 19, o valor desse abono será:",
+                options: [
+                    "Equivalente, no mínimo, ao valor de sua contribuição previdenciária.",
+                    "Equivalente, no máximo, ao valor de sua contribuição previdenciária.",
+                    "Exatamente o dobro do valor de sua contribuição previdenciária.",
+                    "Um valor fixo, definido em lei complementar federal.",
+                    "Equivalente a 50% de sua remuneração bruta.",
+                    "Um percentual de sua contribuição previdenciária, a ser definido anualmente."
+                ],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 40, § 19, da Constituição Federal.",
+                    transcricao: `<b>§ 19.</b> OBSERVADOS critérios a serem estabelecidos em LEI do respectivo ENTE federativo, o servidor titular de CARGO EFETIVO que tenha completado as exigências para a aposentadoria VOLUNTÁRIA e que OPTE por permanecer em atividade PODERÁ FAZER JUS a um ABONO DE PERMANÊNCIA equivalente, no MÁXIMO, ao valor da sua contribuição previdenciária, ATÉ completar a idade para aposentadoria COMPULSÓRIA.`,
+                    pagina: "50",
+                    justificativa: "O abono de permanência é um incentivo para o servidor que já pode se aposentar voluntariamente, mas opta por continuar trabalhando. A Constituição estabelece que o valor desse abono será, no máximo, equivalente ao valor da sua contribuição previdenciária, não podendo ser superior."
+                }
+            },
+            {
+                questionNumber: 89,
+                question: "São órgãos do Poder Judiciário, conforme o rol expresso no Art. 92 da Constituição Federal, exceto:",
+                options: [
+                    "O Supremo Tribunal Federal.",
+                    "O Conselho Nacional de Justiça.",
+                    "Os Tribunais e Juízes do Trabalho.",
+                    "O Tribunal de Contas da União.",
+                    "Os Tribunais e Juízes Eleitorais.",
+                    "Os Tribunais e Juízes Militares."
+                ],
+                correctAnswer: 3,
+                feedback: {
+                    letra: "D",
+                    artigo: "Art. 92, da Constituição Federal.",
+                    transcricao: `<b>Art. 92</b> SÃO ÓRGÃOS DO PODER JUDICIÁRIO: I - O Supremo Tribunal Federal; I-A - O Conselho Nacional de Justiça; II - O Superior Tribunal de Justiça; II-A - O Tribunal Superior do Trabalho; III - Os Tribunais Regionais Federais e Juízes Federais; IV - Os Tribunais e Juízes do Trabalho; V - Os Tribunais e Juízes Eleitorais; VI - Os Tribunais e Juízes Militares; VII - Os Tribunais e Juízes dos Estados e do Distrito Federal e Territórios.`,
+                    pagina: "57",
+                    justificativa: "O Art. 92 da Constituição lista taxativamente quais são os órgãos do Poder Judiciário. O Tribunal de Contas da União, apesar do nome, não integra o Judiciário; ele é um órgão autônomo que auxilia o Poder Legislativo na fiscalização contábil, financeira e orçamentária."
+                }
+            },
+            {
+                questionNumber: 90,
+                question: "De acordo com o Art. 92, §§ 1º e 2º, da Constituição Federal, o Supremo Tribunal Federal e os Tribunais Superiores:",
+                options: [
+                    "Têm sede na Capital Federal e jurisdição em todo o território nacional.",
+                    "Têm sede em Brasília, mas sua jurisdição é restrita às causas de interesse da União.",
+                    "Podem ter sede em qualquer capital estadual, por decisão da maioria de seus membros.",
+                    "Têm sede na Capital Federal, mas o Conselho Nacional de Justiça tem sede no Rio de Janeiro.",
+                    "Têm jurisdição em todo o território nacional, mas suas sedes podem ser itinerantes.",
+                    "Têm sede e jurisdição apenas no Distrito Federal."
+                ],
+                correctAnswer: 0,
+                feedback: {
+                    letra: "A",
+                    artigo: "Art. 92, §§ 1º e 2º, da Constituição Federal.",
+                    transcricao: `<b>§ 1º</b> O Supremo Tribunal Federal, o Conselho Nacional de Justiça e os Tribunais Superiores TÊM SEDE na CAPITAL FEDERAL.<br><b>§ 2º</b> O Supremo Tribunal Federal e os Tribunais Superiores TÊM JURISDIÇÃO em TODO o TERRITÓRIO NACIONAL.`,
+                    pagina: "57",
+                    justificativa: "Os parágrafos 1º e 2º do Art. 92 estabelecem que o STF e os Tribunais Superiores têm sua sede na Capital Federal (Brasília) e que sua jurisdição (o poder de julgar) se estende por todo o território nacional."
+                }
+            },
+            {
+                questionNumber: 91,
+                question: "A Constituição Federal assegura a liberdade de expressão da atividade intelectual, artística, científica e de comunicação, independentemente de censura ou licença. Essa garantia está prevista no Art. 5º, inciso:",
+                options: ["IV.", "IX.", "V.", "X.", "XIV.", "XIII."],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 5º, IX, da Constituição Federal.",
+                    transcricao: `<b>IX</b> É LIVRE a expressão da atividade intelectual, artística, científica e de comunicação, INDEPENDENTEMENTE de censura ou licença;`,
+                    pagina: "11",
+                    justificativa: "A garantia da livre expressão da atividade intelectual, artística, científica e de comunicação, com a vedação à censura ou licença prévia, está prevista no inciso IX do Artigo 5º."
+                }
+            },
+            {
+                questionNumber: 92,
+                question: "Marta, servidora pública, deseja requerer em uma repartição pública uma certidão para esclarecimento de situação de interesse pessoal. Conforme o Art. 5º, XXXIV, 'b', este direito é assegurado:",
+                options: [
+                    "Mediante o pagamento das taxas correspondentes.",
+                    "Independentemente do pagamento de taxas.",
+                    "Apenas para aqueles que comprovarem insuficiência de recursos.",
+                    "Desde que o pedido seja feito por meio de um advogado.",
+                    "Apenas para defesa de direitos, não para esclarecimento de situações.",
+                    "Apenas se a situação for de interesse coletivo, e não pessoal."
+                ],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 5º, XXXIV, 'b', da Constituição Federal.",
+                    transcricao: `<b>XXXIV -</b> São a TODOS assegurados, INDEPENDENTEMENTE do pagamento de taxas: [...] b) a obtenção de certidões em repartições públicas, para defesa de direitos e esclarecimento de situações de interesse pessoal;`,
+                    pagina: "30",
+                    justificativa: "O direito de obter certidões em repartições públicas para a defesa de direitos e o esclarecimento de situações de interesse pessoal é assegurado a todos, independentemente do pagamento de taxas. É um direito gratuito."
+                }
+            },
+            {
+                questionNumber: 93,
+                question: "O princípio da inafastabilidade de jurisdição, que estabelece que 'a lei não excluirá da apreciação do Poder Judiciário lesão ou ameaça a direito', está contido no Art. 5º, inciso:",
+                options: ["XXXIII.", "XXXIV.", "XXXV.", "XXXVI.", "XXXVII.", "LIV."],
+                correctAnswer: 2,
+                feedback: {
+                    letra: "C",
+                    artigo: "Art. 5º, XXXV, da Constituição Federal.",
+                    transcricao: `<b>XXXV -</b> A LEI NÃO EXCLUIRÁ da apreciação do Poder Judiciário lesão ou ameaça a direito;`,
+                    pagina: "31",
+                    justificativa: "O princípio também conhecido como princípio do acesso à justiça ou da inafastabilidade de jurisdição está previsto no inciso XXXV do Artigo 5º, garantindo que qualquer lesão ou ameaça a direito possa ser levada à apreciação do Poder Judiciário."
+                }
+            },
+            {
+                questionNumber: 94,
+                question: "A instituição do Júri é reconhecida pela Constituição Federal, com competência para o julgamento dos crimes dolosos contra a vida. Assinale a alternativa que NÃO corresponde a um dos princípios assegurados ao Tribunal do Júri pelo Art. 5º, XXXVIII.",
+                options: [
+                    "A plenitude de defesa.",
+                    "O sigilo das votações.",
+                    "A soberania dos veredictos.",
+                    "A publicidade de todos os atos, inclusive das votações.",
+                    "A competência para o julgamento dos crimes dolosos contra a vida.",
+                    "A organização que lhe der a lei."
+                ],
+                correctAnswer: 3,
+                feedback: {
+                    letra: "D",
+                    artigo: "Art. 5º, XXXVIII, da Constituição Federal.",
+                    transcricao: `<b>XXXVIII-</b> É RECONHECIDA a instituição do JÚRI, com a organização que lhe der a LEI, assegurados: a) a plenitude de defesa; b) o sigilo das votações; c) a soberania dos veredictos; d) a competência para o julgamento dos crimes DOLOSOS contra a VIDA;`,
+                    pagina: "32",
+                    justificativa: "O inciso XXXVIII assegura, entre os princípios do Tribunal do Júri, o sigilo das votações. Portanto, a publicidade de todos os atos, inclusive das votações, contraria diretamente essa garantia constitucional."
+                }
+            },
+            {
+                questionNumber: 95,
+                question: "A lei penal não retroagirá, salvo para beneficiar o réu. Este princípio fundamental do direito penal está expressamente previsto no Art. 5º, inciso:",
+                options: ["XXXIX.", "XL.", "XLI.", "LVII.", "XXXVI.", "LIII."],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 5º, XL, da Constituição Federal.",
+                    transcricao: `<b>XL-</b>A LEI PENAL NÃO RETROAGIRÁ, SALVO para BENEFICIAR o RÉU;`,
+                    pagina: "34",
+                    justificativa: "O princípio da retroatividade benigna da lei penal está expressamente previsto no inciso XL do Artigo 5º. Ele estabelece que uma nova lei penal não pode retroagir para prejudicar o réu, mas deve retroagir se for para beneficiá-lo."
+                }
+            },
+            {
+                questionNumber: 96,
+                question: "A pena será cumprida em estabelecimentos distintos, de acordo com a natureza do delito, a idade e o sexo do apenado. Esta é uma garantia constitucional prevista no Art. 5º, inciso:",
+                options: ["XLVI.", "XLVII.", "XLVIII.", "XLIX.", "L.", "XLV."],
+                correctAnswer: 2,
+                feedback: {
+                    letra: "C",
+                    artigo: "Art. 5º, XLVIII, da Constituição Federal.",
+                    transcricao: `<b>XLVIII -</b> A pena SERÁ cumprida em estabelecimentos distintos, de acordo com a natureza do delito, a idade e o sexo do apenado;`,
+                    pagina: "38",
+                    justificativa: "Esta garantia, que faz parte dos direitos dos presos e do princípio da individualização da pena, está prevista no inciso XLVIII do Artigo 5º, determinando a separação dos apenados com base em critérios como natureza do crime, idade e sexo."
+                }
+            },
+            {
+                questionNumber: 97,
+                question: "Às presidiárias serão asseguradas condições para que possam permanecer com seus filhos durante o período de amamentação. Esta garantia, prevista no Art. 5º, L, estabelece que o período de permanência é:",
+                options: [
+                    "De até 6 meses após o parto.",
+                    "De até 1 ano após o parto.",
+                    "O correspondente ao período de amamentação.",
+                    "De 120 dias, correspondente à licença-maternidade.",
+                    "O período a ser definido pelo juiz da execução penal.",
+                    "De até 2 anos de idade da criança."
+                ],
+                correctAnswer: 2,
+                feedback: {
+                    letra: "C",
+                    artigo: "Art. 5º, L, da Constituição Federal.",
+                    transcricao: `<b>L-</b> ÀS PRESIDIÁRIAS serão asseguradas condições para que possam permanecer com seus filhos durante o PERÍODO de AMAMENTAÇÃO;`,
+                    pagina: "39",
+                    justificativa: "A Constituição garante às presidiárias o direito de permanecer com seus filhos, mas não estabelece um prazo fixo em dias ou meses. O texto vincula a duração desse direito ao 'período de amamentação'."
+                }
+            },
+            {
+                questionNumber: 98,
+                question: "O Estado prestará assistência jurídica integral e gratuita aos que comprovarem insuficiência de recursos. Este direito, previsto no Art. 5º, LXXIV, exige, para sua concessão:",
+                options: [
+                    "A mera declaração de pobreza, sem necessidade de comprovação.",
+                    "A comprovação de insuficiência de recursos.",
+                    "Ser brasileiro nato e não possuir bens imóveis.",
+                    "Estar desempregado há mais de um ano.",
+                    "Ser beneficiário de programa de transferência de renda.",
+                    "A filiação a uma entidade de assistência social."
+                ],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 5º, LXXIV, da Constituição Federal.",
+                    transcricao: `<b>LXXIV</b> O ESTADO prestará ASSISTÊNCIA JURÍDICA integral e gratuita aos que COMPROVAREM insuficiência de recursos;`,
+                    pagina: "53",
+                    justificativa: "A Constituição assegura a assistência jurídica gratuita, mas estabelece como requisito a comprovação da insuficiência de recursos. Não basta a mera declaração de pobreza; é necessária a efetiva comprovação."
+                }
+            },
+            {
+                questionNumber: 99,
+                question: "São gratuitas para os reconhecidamente pobres, na forma da lei, o registro civil de nascimento e a certidão de óbito. Esta gratuidade está prevista no Art. 5º, inciso:",
+                options: ["LXXIV.", "LXXV.", "LXXVI.", "LXXVII.", "XXXIV.", "LXVIII."],
+                correctAnswer: 2,
+                feedback: {
+                    letra: "C",
+                    artigo: "Art. 5º, LXXVI, da Constituição Federal.",
+                    transcricao: `<b>LXXVI -</b> São GRATUITOS para os reconhecidamente POBRES, na forma da LEI: a) o registro civil de nascimento; b) a certidão de óbito;`,
+                    pagina: "53",
+                    justificativa: "A garantia de gratuidade do registro de nascimento e da certidão de óbito para os 'reconhecidamente pobres' está prevista no inciso LXXVI do Artigo 5º."
+                }
+            },
+            {
+                questionNumber: 100,
+                question: "O direito à proteção dos dados pessoais, inclusive nos meios digitais, é assegurado nos termos da lei. Esta garantia foi incluída na Constituição Federal e está prevista no Art. 5º, inciso:",
+                options: ["LXXVIII.", "LXXIX.", "XII.", "X.", "XIV.", "XXXIII."],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 5º, LXXIX, da Constituição Federal.",
+                    transcricao: `<b>LXXIX -</b> É assegurado, nos termos da LEI, o direito à proteção dos dados pessoais, INCLUSIVE nos meios digitais.`,
+                    pagina: "54",
+                    justificativa: "Este direito fundamental, incluído na Constituição pela Emenda Constitucional nº 115/2022, está localizado no inciso LXXIX do Artigo 5º."
+                }
+            },
+            {
+                questionNumber: 101,
+                question: "Marcos, servidor público municipal, foi eleito Vereador em sua cidade. Há compatibilidade de horários entre o seu cargo efetivo e o mandato eletivo. De acordo com o Art. 38, III, da Constituição Federal, Marcos:",
+                options: [
+                    "Deverá se afastar de seu cargo efetivo, podendo optar pela remuneração.",
+                    "Perceberá as vantagens de seu cargo efetivo, sem prejuízo da remuneração do cargo eletivo.",
+                    "Deverá escolher entre a remuneração do cargo efetivo e a do cargo eletivo.",
+                    "Perderá a remuneração de seu cargo efetivo, recebendo apenas o subsídio de Vereador.",
+                    "Será exonerado de seu cargo efetivo para poder assumir o mandato.",
+                    "Ficará afastado de seu cargo, mas continuará recebendo sua remuneração integral, acumulando com o subsídio."
+                ],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 38, III, da Constituição Federal.",
+                    transcricao: `<b>III -</b> Investido no mandato de VEREADOR, havendo compatibilidade de horários, perceberá as vantagens de seu cargo, emprego ou função, SEM PREJUÍZO da remuneração do cargo eletivo, e, não havendo compatibilidade, será aplicada a norma do inciso anterior;`,
+                    pagina: "29",
+                    justificativa: "Para o servidor eleito vereador, caso haja compatibilidade de horários, a Constituição permite que ele acumule as duas funções. Nessa situação, ele receberá as vantagens do seu cargo efetivo, sem prejuízo da remuneração do cargo eletivo (subsídio de vereador)."
+                }
+            },
+            {
+                questionNumber: 102,
+                question: "Carla, servidora pública estadual, foi eleita Deputada Federal. Conforme o Art. 38, I, da Constituição Federal, durante o exercício do mandato eletivo, Carla:",
+                options: [
+                    "Ficará afastada de seu cargo, emprego ou função.",
+                    "Poderá acumular as funções, desde que haja compatibilidade de horários.",
+                    "Deverá optar pela remuneração de um dos cargos.",
+                    "Será exonerada do cargo estadual.",
+                    "Continuará a exercer seu cargo estadual, recebendo ambas as remunerações.",
+                    "Ficará em disponibilidade, com remuneração proporcional ao tempo de serviço."
+                ],
+                correctAnswer: 0,
+                feedback: {
+                    letra: "A",
+                    artigo: "Art. 38, I, da Constituição Federal.",
+                    transcricao: `<b>I -</b> Tratando-se de mandato eletivo FEDERAL, ESTADUAL ou DISTRITAL, ficará AFASTADO de seu cargo, emprego ou função;`,
+                    pagina: "29",
+                    justificativa: "No caso de mandato eletivo federal (como Deputado Federal), estadual ou distrital, a Constituição determina que o servidor público ficará obrigatoriamente afastado de seu cargo, emprego ou função."
+                }
+            },
+            {
+                questionNumber: 103,
+                question: "Um servidor público afastado para o exercício de mandato eletivo terá seu tempo de serviço contado para todos os efeitos legais, exceto para um. De acordo com o Art. 38, IV, da Constituição Federal, a exceção é a:",
+                options: ["Aposentadoria.", "Disponibilidade.", "Promoção por antiguidade.", "Promoção por merecimento.", "Licença-prêmio.", "Férias."],
+                correctAnswer: 3,
+                feedback: {
+                    letra: "D",
+                    artigo: "Art. 38, IV, da Constituição Federal.",
+                    transcricao: `<b>IV -</b> Em qualquer caso que exija o afastamento para o exercício de mandato eletivo, seu tempo de serviço SERÁ contado para todos os efeitos legais, EXCETO para promoção por merecimento;`,
+                    pagina: "29",
+                    justificativa: "Quando um servidor precisa se afastar do cargo para exercer um mandato eletivo, o tempo de serviço continua sendo contado para todos os efeitos legais (como aposentadoria e disponibilidade), com uma única exceção: não conta para promoção por merecimento."
+                }
+            },
+            {
+                questionNumber: 104,
+                question: "A Constituição Federal, em seu Art. 7º, parágrafo único, estende uma série de direitos dos trabalhadores urbanos e rurais aos trabalhadores domésticos. Assinale a alternativa que apresenta um direito que NÃO foi estendido aos trabalhadores domésticos, segundo o texto constitucional.",
+                options: [
+                    "Salário mínimo.",
+                    "Décimo terceiro salário.",
+                    "Repouso semanal remunerado, preferencialmente aos domingos.",
+                    "Participação nos lucros ou resultados.",
+                    "Férias anuais remuneradas com, pelo menos, um terço a mais do que o salário normal.",
+                    "Aposentadoria."
+                ],
+                correctAnswer: 3,
+                feedback: {
+                    letra: "D",
+                    artigo: "Art. 7º, parágrafo único, c/c Art. 7º, XI, da Constituição Federal.",
+                    transcricao: `O parágrafo único do Art. 7º lista os incisos aplicáveis aos domésticos.`,
+                    pagina: "13, 25",
+                    justificativa: "O parágrafo único do Art. 7º lista quais direitos dos trabalhadores urbanos e rurais são estendidos aos trabalhadores domésticos. O inciso XI, que trata da participação nos lucros ou resultados (PLR), não está incluído nessa lista. Portanto, este direito não é constitucionalmente assegurado aos trabalhadores domésticos."
+                }
+            },
+            {
+                questionNumber: 105,
+                question: "O Art. 39, § 3º, da Constituição Federal, aplica aos servidores ocupantes de cargo público uma lista de direitos previstos no Art. 7º. Assinale a alternativa que corresponde a um direito dos trabalhadores que é estendido aos servidores públicos por essa via.",
+                options: [
+                    "Fundo de Garantia do Tempo de Serviço (FGTS).",
+                    "Seguro-desemprego.",
+                    "Remuneração do trabalho noturno superior à do diurno.",
+                    "Participação nos lucros ou resultados.",
+                    "Piso salarial proporcional à extensão e à complexidade do trabalho.",
+                    "Aviso prévio proporcional ao tempo de serviço."
+                ],
+                correctAnswer: 2,
+                feedback: {
+                    letra: "C",
+                    artigo: "Art. 39, § 3º, c/c Art. 7º, IX, da Constituição Federal.",
+                    transcricao: `<b>Art. 39, § 3º</b> Aplica-se aos servidores ocupantes de cargo público o disposto no art. 7º, IV, VII, VIII, IX, XII, XIII, XV, XVI, XVII, XVIII, XIX, XX, XXII e XXX...`,
+                    pagina: "33, 12",
+                    justificativa: "O § 3º do Art. 39 estende aos servidores públicos alguns dos direitos dos trabalhadores listados no Art. 7º. Dentre as opções, o inciso IX (remuneração do trabalho noturno superior à do diurno) é um dos que estão na lista de direitos aplicáveis aos servidores. Direitos como FGTS, seguro-desemprego e aviso prévio não são estendidos por essa via."
+                }
+            },
+            {
+                questionNumber: 106,
+                question: "Um servidor público estável teve seu cargo declarado desnecessário por um ato administrativo. De acordo com o Art. 41, § 3º, da Constituição Federal, este servidor:",
+                options: [
+                    "Será exonerado, com direito a uma indenização correspondente a um mês de remuneração por ano de serviço.",
+                    "Ficará em disponibilidade, com remuneração proporcional ao tempo de serviço, até seu adequado aproveitamento em outro cargo.",
+                    "Será imediatamente aproveitado em outro cargo, com remuneração integral.",
+                    "Será aposentado compulsoriamente, independentemente de sua idade.",
+                    "Ficará em disponibilidade, com remuneração integral, por um prazo máximo de 2 anos.",
+                    "Deverá ser reintegrado ao mesmo cargo, que não pode ser declarado desnecessário."
+                ],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 41, § 3º, da Constituição Federal.",
+                    transcricao: `<b>§ 3º</b> EXTINTO o cargo ou declarada a sua DESNECESSIDADE, o servidor estável ficará em disponibilidade, com remuneração PROPORCIONAL ao TEMPO DE SERVIÇO, até seu adequado aproveitamento em outro cargo.`,
+                    pagina: "55",
+                    justificativa: "Quando o cargo de um servidor estável é extinto ou declarado desnecessário, ele não é exonerado. Ele é colocado em disponibilidade, recebendo remuneração proporcional ao seu tempo de serviço, até que seja adequadamente aproveitado em outro cargo com atribuições e vencimentos compatíveis."
+                }
+            },
+            {
+                questionNumber: 107,
+                question: "Antônio, brasileiro nato, e Maria, brasileira naturalizada, são casados. Ambos desejam se candidatar a cargos eletivos. Com base nas restrições constitucionais, qual dos seguintes cenários é constitucionalmente vedado?",
+                options: [
+                    "Antônio se candidatar a Presidente da República.",
+                    "Maria se candidatar a Senadora da República.",
+                    "Antônio se candidatar a Ministro do Supremo Tribunal Federal (por indicação).",
+                    "Maria se candidatar a Presidente do Senado Federal.",
+                    "Maria se candidatar a Governadora de Estado.",
+                    "Antônio se candidatar a Oficial das Forças Armadas (por concurso)."
+                ],
+                correctAnswer: 3,
+                feedback: {
+                    letra: "D",
+                    artigo: "Art. 12, § 3º, III, da Constituição Federal.",
+                    transcricao: `<b>§ 3º</b> SÃO PRIVATIVOS DE BRASILEIRO NATO OS CARGOS: [...] III - De Presidente do Senado Federal;`,
+                    pagina: "9, 11",
+                    justificativa: "O cargo de Presidente do Senado Federal está na linha de sucessão da Presidência da República e, por essa razão, é privativo de brasileiro nato, conforme lista o Art. 12, § 3º. Portanto, Maria, por ser brasileira naturalizada, não poderia se candidatar a esse cargo específico."
+                }
+            },
+            {
+                questionNumber: 108,
+                question: "A Constituição Federal, em seu Art. 5º, XXXIII, assegura a todos o direito a receber dos órgãos públicos informações de seu interesse particular, ou de interesse coletivo ou geral, que serão prestadas no prazo da lei, sob pena de responsabilidade. A ressalva a este direito aplica-se àquelas informações:",
+                options: [
+                    "Cujo sigilo seja imprescindível à defesa da intimidade do agente público.",
+                    "Classificadas como confidenciais por decisão da autoridade máxima do órgão.",
+                    "Cujo sigilo seja imprescindível à segurança da sociedade e do Estado.",
+                    "Relativas a processos administrativos disciplinares em andamento.",
+                    "Que envolvam dados financeiros de empresas estatais.",
+                    "Cujo sigilo seja solicitado por qualquer uma das partes interessadas."
+                ],
+                correctAnswer: 2,
+                feedback: {
+                    letra: "C",
+                    artigo: "Art. 5º, XXXIII, da Constituição Federal.",
+                    transcricao: `<b>XXXIII</b> TODOS têm direito a receber dos órgãos públicos informações de seu interesse particular, ou de interesse coletivo ou geral, que serão prestadas no prazo da LEI, sob pena de responsabilidade, RESSALVADAS aquelas cujo sigilo seja imprescindível à segurança da sociedade e do Estado;`,
+                    pagina: "29",
+                    justificativa: "O direito de acesso à informação não é absoluto. A própria Constituição estabelece uma ressalva: o direito não se aplica àquelas informações cujo sigilo seja imprescindível à segurança da sociedade e do Estado."
+                }
+            },
+            {
+                questionNumber: 109,
+                question: "O direito de petição aos Poderes Públicos em defesa de direitos ou contra ilegalidade ou abuso de poder, previsto no Art. 5º, XXXIV, 'a', é um direito assegurado a todos, e seu exercício:",
+                options: [
+                    "Depende do pagamento de taxas, salvo para os reconhecidamente pobres.",
+                    "Independe do pagamento de taxas.",
+                    "Requer a representação por advogado.",
+                    "É restrito aos cidadãos brasileiros no gozo de seus direitos políticos.",
+                    "Só pode ser exercido coletivamente, por meio de associações.",
+                    "Depende de autorização judicial prévia."
+                ],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 5º, XXXIV, da Constituição Federal.",
+                    transcricao: `<b>XXXIV -</b> São a TODOS assegurados, INDEPENDENTEMENTE do pagamento de taxas: a) o direito de petição aos Poderes Públicos em defesa de direitos ou contra ilegalidade ou abuso de poder;`,
+                    pagina: "30",
+                    justificativa: "A Constituição assegura que o direito de petição, assim como o direito de obter certidões, é gratuito, ou seja, independe do pagamento de taxas."
+                }
+            },
+            {
+                questionNumber: 110,
+                question: "Um novo projeto de lei propõe que a remuneração do trabalho noturno seja 15% superior à do diurno. Com base no Art. 7º, IX, da Constituição Federal, tal proposta é:",
+                options: [
+                    "Inconstitucional, pois a Constituição fixa o adicional noturno em, no mínimo, 50%.",
+                    "Constitucional, pois a Constituição apenas determina que a remuneração seja 'superior', não fixando um percentual mínimo.",
+                    "Inconstitucional, pois a Constituição fixa o adicional noturno em, no mínimo, 20%.",
+                    "Constitucional, mas apenas se houver aprovação em convenção coletiva.",
+                    "Inconstitucional, pois a Constituição veda a diferenciação entre trabalho diurno e noturno.",
+                    "Constitucional, desde que a lei seja de iniciativa do Presidente da República."
+                ],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 7º, IX, da Constituição Federal.",
+                    transcricao: `<b>IX -</b> Remuneração do trabalho noturno SUPERIOR à do diurno;`,
+                    pagina: "12",
+                    justificativa: "A Constituição Federal, no inciso IX do Artigo 7º, apenas determina que a remuneração do trabalho noturno deve ser 'superior' à do diurno, mas não fixa um percentual mínimo para esse adicional. Portanto, uma lei que estabeleça um adicional de 15% é constitucional."
+                }
+            },
+            {
+                questionNumber: 111,
+                question: "Mariana, servidora pública municipal, foi eleita Prefeita de sua cidade. De acordo com o Art. 38, II, da Constituição Federal, Mariana:",
+                options: [
+                    "Poderá acumular o cargo de servidora com o de Prefeita, se houver compatibilidade de horários.",
+                    "Será afastada do cargo, sendo-lhe facultado optar pela sua remuneração.",
+                    "Será exonerada do cargo de servidora pública.",
+                    "Ficará afastada do cargo, recebendo obrigatoriamente apenas o subsídio de Prefeita.",
+                    "Deverá licenciar-se sem remuneração, não podendo optar pela remuneração do cargo de origem.",
+                    "Continuará no cargo, mas com suas funções suspensas, recebendo ambas as remunerações."
+                ],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 38, II, da Constituição Federal.",
+                    transcricao: `<b>II -</b> Investido no mandato de PREFEITO, será AFASTADO do cargo, emprego ou função, sendo lhe FACULTADO optar pela sua remuneração;`,
+                    pagina: "29",
+                    justificativa: "Quando um servidor público é eleito para o cargo de Prefeito, ele deve obrigatoriamente se afastar do seu cargo efetivo. No entanto, a Constituição lhe dá a faculdade (o direito de escolher) entre receber a remuneração do cargo efetivo ou o subsídio de Prefeito."
+                }
+            },
+            {
+                questionNumber: 112,
+                question: "A Constituição Federal estabelece que a lei não poderá estabelecer distinção entre brasileiros natos e naturalizados, salvo nos casos previstos na própria Constituição. Esta norma está contida no:",
+                options: ["Art. 12, § 1º.", "Art. 12, § 2º.", "Art. 12, § 3º.", "Art. 12, § 4º.", "Art. 5º, I.", "Art. 13, caput."],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 12, § 2º, da Constituição Federal.",
+                    transcricao: `<b>§ 2º</b> A LEI NÃO PODERÁ estabelecer distinção entre brasileiros NATOS e NATURALIZADOS, SALVO nos casos previstos nesta CONSTITUIÇÃO.`,
+                    pagina: "8",
+                    justificativa: "A regra da isonomia entre brasileiros natos e naturalizados está prevista no § 2º do Artigo 12. Ele proíbe que a lei crie distinções, ressalvando apenas os casos que a própria Constituição já prevê (como os cargos privativos de brasileiro nato)."
+                }
+            },
+            {
+                questionNumber: 113,
+                question: "A assistência gratuita aos filhos e dependentes dos trabalhadores em creches e pré-escolas é um direito social garantido pelo Art. 7º, XXV, da Constituição. Esse direito abrange a faixa etária:",
+                options: [
+                    "Desde o nascimento até 6 anos de idade.",
+                    "Desde o nascimento até 5 anos de idade.",
+                    "De 4 a 6 anos de idade.",
+                    "De 0 a 3 anos de idade.",
+                    "Desde o nascimento até 7 anos de idade.",
+                    "Apenas durante o período de amamentação."
+                ],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 7º, XXV, da Constituição Federal.",
+                    transcricao: `<b>XXV -</b> ASSISTÊNCIA GRATUITA aos filhos e dependentes desde o nascimento ATÉ 5 ANOS de idade em creches e pré-escolas;`,
+                    pagina: "15",
+                    justificativa: "O inciso XXV do Art. 7º assegura o direito à assistência gratuita em creches e pré-escolas para os filhos e dependentes dos trabalhadores, especificando a faixa etária coberta como sendo desde o nascimento até os 5 anos de idade."
+                }
+            },
+            {
+                questionNumber: 114,
+                question: "A Constituição Federal garante a igualdade de direitos entre o trabalhador com vínculo empregatício permanente e o trabalhador avulso. Essa garantia está prevista no:",
+                options: ["Art. 7º, XXX.", "Art. 7º, XXXI.", "Art. 7º, XXXII.", "Art. 7º, XXXIV.", "Art. 7º, I.", "Art. 7º, parágrafo único."],
+                correctAnswer: 3,
+                feedback: {
+                    letra: "D",
+                    artigo: "Art. 7º, XXXIV, da Constituição Federal.",
+                    transcricao: `<b>XXXIV -</b> IGUALDADE de direitos entre o trabalhador com vínculo empregatício permanente e o trabalhador avulso.`,
+                    pagina: "20",
+                    justificativa: "A norma que equipara os direitos do trabalhador avulso aos do trabalhador com vínculo empregatício permanente está localizada no inciso XXXIV do Artigo 7º."
+                }
+            },
+            {
+                questionNumber: 115,
+                question: "A associação profissional ou sindical é livre, mas a Constituição estabelece que, para a fundação de sindicato, a lei não poderá exigir autorização do Estado, ressalvado:",
+                options: [
+                    "O registro no órgão competente.",
+                    "A aprovação em assembleia geral da categoria.",
+                    "A filiação mínima de 100 trabalhadores.",
+                    "A autorização do Ministério Público do Trabalho.",
+                    "A comprovação de viabilidade financeira.",
+                    "O parecer favorável da confederação correspondente."
+                ],
+                correctAnswer: 0,
+                feedback: {
+                    letra: "A",
+                    artigo: "Art. 8º, I, da Constituição Federal.",
+                    transcricao: `<b>I -</b> A LEI NÃO PODERÁ exigir AUTORIZAÇÃO DO ESTADO para a fundação de sindicato, RESSALVADO o REGISTRO no órgão competente, VEDADAS ao Poder Público a interferência e a intervenção na ORGANIZAÇÃO sindical;`,
+                    pagina: "26",
+                    justificativa: "A Constituição garante a liberdade sindical, vedando a exigência de autorização do Estado para a criação de um sindicato. No entanto, o mesmo inciso faz uma ressalva: é necessário o registro no órgão competente (atualmente, o Ministério do Trabalho e Emprego) para fins de controle da unicidade sindical."
+                }
+            },
+            {
+                questionNumber: 116,
+                question: "O aposentado filiado a uma organização sindical, de acordo com o Art. 8º, VII, da Constituição Federal, tem direito a:",
+                options: [
+                    "Apenas votar, mas não ser votado.",
+                    "Apenas ser votado, mas não votar.",
+                    "Votar e ser votado.",
+                    "Participar das assembleias, mas sem direito a voto.",
+                    "Apenas receber os benefícios negociados pelo sindicato.",
+                    "Votar, mas não ser votado para cargos de presidente ou tesoureiro."
+                ],
+                correctAnswer: 2,
+                feedback: {
+                    letra: "C",
+                    artigo: "Art. 8º, VII, da Constituição Federal.",
+                    transcricao: `<b>VII-</b>O APOSENTADO FILIADO TEM direito a votar e ser votado nas organizações sindicais;`,
+                    pagina: "28",
+                    justificativa: "O inciso VII do Art. 8º é claro ao garantir ao aposentado que permanece filiado ao sindicato o direito tanto de votar quanto de ser votado nos processos eleitorais da organização sindical. A condição essencial é que ele seja filiado."
+                }
+            },
+            {
+                questionNumber: 117,
+                question: "A Constituição Federal assegura a participação de trabalhadores e empregadores nos colegiados dos órgãos públicos em que seus interesses profissionais ou previdenciários sejam objeto de discussão e deliberação. Essa norma está contida no:",
+                options: ["Art. 8º.", "Art. 9º.", "Art. 10.", "Art. 11.", "Art. 7º.", "Art. 6º."],
+                correctAnswer: 2,
+                feedback: {
+                    letra: "C",
+                    artigo: "Art. 10, da Constituição Federal.",
+                    transcricao: `<b>Art. 10</b> É assegurada a participação dos trabalhadores e empregadores nos COLEGIADOS DOS ÓRGÃOS PÚBLICOS em que seus interesses profissionais ou previdenciários sejam objeto de discussão e deliberação.`,
+                    pagina: "31",
+                    justificativa: "Este direito, que garante a participação social nas decisões estatais que afetam interesses profissionais e previdenciários, está previsto no Artigo 10 da Constituição Federal."
+                }
+            },
+            {
+                questionNumber: 118,
+                question: "Um Município editou uma lei estabelecendo que o vencimento dos professores municipais seria automaticamente reajustado sempre que houvesse aumento no subsídio dos vereadores, mantendo uma proporção de 70%. Essa lei, de acordo com o Art. 37, XIII, da Constituição Federal, é:",
+                options: [
+                    "Constitucional, pois visa valorizar a carreira do magistério.",
+                    "Inconstitucional, pois é vedada a vinculação de espécies remuneratórias no serviço público.",
+                    "Constitucional, desde que aprovada por dois terços da Câmara Municipal.",
+                    "Inconstitucional, pois a vinculação só poderia ser feita ao subsídio do Prefeito.",
+                    "Constitucional, pois se trata de uma norma de eficácia limitada.",
+                    "Inconstitucional, pois apenas o Poder Executivo pode propor leis sobre remuneração."
+                ],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 37, XIII, da Constituição Federal.",
+                    transcricao: `<b>XIII -</b> É VEDADA a VINCULAÇÃO ou EQUIPARAÇÃO de quaisquer espécies remuneratórias para o efeito de remuneração de pessoal do serviço público;`,
+                    pagina: "11",
+                    justificativa: "A lei municipal é inconstitucional porque o Art. 37, XIII, veda expressamente a vinculação de espécies remuneratórias. Isso impede o chamado 'efeito cascata', em que o reajuste de uma carreira (vereadores) provoca o reajuste automático de outra (professores), sem a necessidade de uma lei específica para esta última."
+                }
+            },
+            {
+                questionNumber: 119,
+                question: "A administração fazendária e seus servidores fiscais terão, dentro de suas áreas de competência e jurisdição, precedência sobre os demais setores administrativos, na forma da lei. Esta prerrogativa está prevista no:",
+                options: ["Art. 37, XVIII.", "Art. 37, XXII.", "Art. 39, § 7º.", "Art. 145, § 1º.", "Art. 150, I.", "Art. 37, X."],
+                correctAnswer: 0,
+                feedback: {
+                    letra: "A",
+                    artigo: "Art. 37, XVIII, da Constituição Federal.",
+                    transcricao: `<b>XVIII -</b> A ADMINISTRAÇÃO FAZENDÁRIA e seus SERVIDORES FISCAIS TERÃO, dentro de suas áreas de competência e jurisdição, PRECEDÊNCIA sobre os demais SETORES ADMINISTRATIVOS, na forma da LEI;`,
+                    pagina: "15",
+                    justificativa: "A prerrogativa de precedência (prioridade) da administração fazendária e de seus servidores fiscais sobre os demais setores administrativos está expressamente prevista no inciso XVIII do Artigo 37."
+                }
+            },
+            {
+                questionNumber: 120,
+                question: "O prazo de validade de um concurso público foi fixado em 18 meses. De acordo com a Constituição Federal, ele poderá ser prorrogado:",
+                options: [
+                    "Uma única vez, por até 2 anos.",
+                    "Por mais 18 meses, uma única vez.",
+                    "Por mais 6 meses, para completar o total de 2 anos.",
+                    "Várias vezes, desde que o total não exceda 4 anos.",
+                    "Uma única vez, por até 24 meses.",
+                    "Não poderá ser prorrogado, pois o prazo inicial foi inferior a 2 anos."
+                ],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 37, III, da Constituição Federal.",
+                    transcricao: `<b>III -</b> O prazo de VALIDADE do concurso público será de ATÉ 2 ANOS, PRORROGÁVEL 1 VEZ, por IGUAL PERÍODO;`,
+                    pagina: "4",
+                    justificativa: "A regra constitucional determina que a prorrogação da validade do concurso, que só pode ocorrer uma vez, deve ser por 'igual período' ao inicial. Se o prazo inicial foi de 18 meses (1 ano e meio), a prorrogação deverá ser por mais 18 meses."
+                }
+            },
+            // As próximas questões seguem a mesma estrutura
+             {
+                questionNumber: 121,
+                question: "A Constituição Federal proíbe a distinção entre trabalho manual, técnico e intelectual ou entre os profissionais respectivos. Esta norma, que visa combater preconceitos e valorizar todas as formas de trabalho, está contida no:",
+                options: ["Art. 7º, XXX.", "Art. 7º, XXXI.", "Art. 7º, XXXII.", "Art. 7º, V.", "Art. 5º, XIII.", "Art. 6º, caput."],
+                correctAnswer: 2,
+                feedback: {
+                    letra: "C",
+                    artigo: "Art. 7º, XXXII, da Constituição Federal.",
+                    transcricao: "<b>XXXII</b> PROIBIÇÃO de distinção entre trabalho manual, técnico e intelectual ou entre os profissionais respectivos;",
+                    pagina: "18",
+                    justificativa: "Esta norma, que reflete o princípio da isonomia e valorização de todas as formas de trabalho lícito, está contida no inciso XXXII do Artigo 7º."
+                }
+            },
+            {
+                questionNumber: 122,
+                question: "A proteção em face da automação, na forma da lei, é um direito social dos trabalhadores urbanos e rurais previsto no Art. 7º, XXVII. Conforme o material de estudo, este direito:",
+                options: [
+                    "Estende-se aos trabalhadores domésticos e aos servidores públicos.",
+                    "Estende-se apenas aos trabalhadores domésticos.",
+                    "Estende-se apenas aos servidores públicos.",
+                    "Não se estende aos servidores públicos nem aos empregados domésticos.",
+                    "É autoaplicável, não dependendo de regulamentação em lei.",
+                    "Estende-se aos trabalhadores domésticos, mas depende de regulamentação em lei complementar."
+                ],
+                correctAnswer: 3,
+                feedback: {
+                    letra: "D",
+                    artigo: "Art. 7º, XXVII, parágrafo único, e Art. 39, § 3º, da Constituição Federal.",
+                    transcricao: "O material faz referência cruzada entre os artigos para determinar a extensão dos direitos.",
+                    pagina: "16, 25",
+                    justificativa: "O direito à proteção em face da automação (Art. 7º, XXVII) não está listado entre os direitos estendidos aos trabalhadores domésticos (parágrafo único do Art. 7º) nem aos servidores públicos (Art. 39, § 3º). Portanto, é um direito restrito aos trabalhadores urbanos e rurais em geral."
+                }
+            },
+            {
+                questionNumber: 123,
+                question: "O seguro contra acidentes de trabalho é um direito dos trabalhadores, a cargo do empregador. Conforme o Art. 7º, XXVIII, a existência desse seguro:",
+                options: [
+                    "Exclui a indenização a que o empregador está obrigado, mesmo em caso de dolo ou culpa.",
+                    "Não exclui a indenização a que o empregador está obrigado, quando este incorrer em dolo ou culpa.",
+                    "Torna a indenização por dolo ou culpa facultativa, a critério do juiz.",
+                    "Exclui a indenização por culpa, mas não por dolo.",
+                    "Transfere a responsabilidade por dolo ou culpa para a seguradora.",
+                    "Não exclui a indenização, que é devida em qualquer caso de acidente, independentemente de dolo ou culpa."
+                ],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 7º, XXVIII, da Constituição Federal.",
+                    transcricao: "<b>XXVIII-</b> Seguro contra acidentes de trabalho, a cargo do empregador, SEM EXCLUIR a indenização a que este está obrigado, QUANDO incorrer em dolo OU culpa;",
+                    pagina: "16",
+                    justificativa: "A Constituição estabelece que o seguro contra acidentes de trabalho, que é de responsabilidade do empregador, não exclui o direito do trabalhador a uma indenização por parte do mesmo empregador, caso este tenha agido com dolo ou culpa para a ocorrência do acidente."
+                }
+            },
+            {
+                questionNumber: 124,
+                question: "A Constituição Federal proíbe a diferença de salários, de exercício de funções e de critério de admissão por certos motivos. O Art. 7º, XXX, lista como motivos vedados:",
+                options: [
+                    "Sexo, idade, cor ou estado civil.",
+                    "Sexo, idade, cor, estado civil ou deficiência.",
+                    "Sexo, origem, raça, cor, idade e estado civil.",
+                    "Sexo, idade, convicção política ou religião.",
+                    "Apenas sexo, idade e cor.",
+                    "Apenas estado civil e deficiência."
+                ],
+                correctAnswer: 0,
+                feedback: {
+                    letra: "A",
+                    artigo: "Art. 7º, XXX, da Constituição Federal.",
+                    transcricao: "<b>XXX -</b> PROIBIÇÃO de DIFERENÇA de salários, de exercício de funções e de critério de admissão por motivo de sexo, idade, cor ou estado civil;",
+                    pagina: "18",
+                    justificativa: "O inciso XXX do Art. 7º proíbe a discriminação no ambiente de trabalho por motivo de sexo, idade, cor ou estado civil. O trabalhador com deficiência é tratado em inciso separado (XXXI), com regras específicas."
+                }
+            },
+            {
+                questionNumber: 125,
+                question: "No que tange ao trabalhador com deficiência, o Art. 7º, XXXI, proíbe qualquer discriminação no tocante a:",
+                options: [
+                    "Salário, critérios de admissão e exercício de funções.",
+                    "Salário e critérios de admissão.",
+                    "Apenas salário.",
+                    "Apenas critérios de admissão.",
+                    "Exercício de funções e jornada de trabalho.",
+                    "Salário e promoção na carreira."
+                ],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 7º, XXXI, da Constituição Federal.",
+                    transcricao: "<b>XXXI</b> PROIBIÇÃO de QUALQUER DISCRIMINAÇÃO no tocante a salário e critérios de admissão do trabalhador portador de deficiência;",
+                    pagina: "18",
+                    justificativa: "Para o trabalhador com deficiência, a Constituição proíbe especificamente a discriminação em relação a salário e critérios de admissão. Diferentemente do inciso anterior, ele não proíbe a discriminação no 'exercício de funções', pois algumas funções podem ser incompatíveis com certas deficiências."
+                }
+            },
+            {
+                questionNumber: 126,
+                question: "O direito de propriedade atenderá a sua função social. Este princípio, que condiciona o exercício do direito de propriedade ao bem-estar coletivo, está previsto no Art. 5º, inciso:",
+                options: ["XXII.", "XXIII.", "XXIV.", "XXV.", "XXVI.", "XXII e XXIII, conjuntamente."],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 5º, XXIII, da Constituição Federal.",
+                    transcricao: "<b>XXIII-</b>A PROPRIEDADE atenderá a sua FUNÇÃO SOCIAL;",
+                    pagina: "24",
+                    justificativa: "O princípio da função social da propriedade está expressamente previsto no inciso XXIII do Art. 5º, condicionando o exercício do direito de propriedade (garantido no inciso XXII) ao bem-estar coletivo e às suas finalidades econômicas e sociais."
+                }
+            },
+            {
+                questionNumber: 127,
+                question: "A desapropriação por necessidade ou utilidade pública, ou por interesse social, será feita mediante justa e prévia indenização em dinheiro, ressalvados os casos previstos na Constituição. Esta regra geral está no Art. 5º, inciso:",
+                options: ["XXII.", "XXIII.", "XXIV.", "XXV.", "XXVI.", "XXXVI."],
+                correctAnswer: 2,
+                feedback: {
+                    letra: "C",
+                    artigo: "Art. 5º, XXIV, da Constituição Federal.",
+                    transcricao: "<b>XXIV</b> A LEI estabelecerá o procedimento para DESAPROPRIAÇÃO por necessidade ou utilidade pública, ou por interesse social, mediante justa e prévia indenização em DINHEIRO, RESSALVADOS os casos previstos nesta CONSTITUIÇÃO;",
+                    pagina: "24",
+                    justificativa: "A regra geral da desapropriação, que exige indenização justa, prévia e em dinheiro, está prevista no inciso XXIV do Artigo 5º."
+                }
+            },
+            {
+                questionNumber: 128,
+                question: "Aos autores pertence o direito exclusivo de utilização, publicação ou reprodução de suas obras. O Art. 5º, XXVII, estabelece que esse direito é transmissível aos herdeiros:",
+                options: [
+                    "De forma vitalícia.",
+                    "Pelo tempo que a lei fixar.",
+                    "Por um prazo máximo de 50 anos após a morte do autor.",
+                    "Por um prazo máximo de 70 anos, conforme a própria Constituição.",
+                    "Apenas se a obra tiver sido publicada em vida pelo autor.",
+                    "De forma permanente, sem limitação temporal."
+                ],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 5º, XXVII, da Constituição Federal.",
+                    transcricao: "<b>XXVII -</b> Aos AUTORES pertence o direito EXCLUSIVO de utilização, publicação ou reprodução de suas obras, transmissível aos herdeiros pelo tempo que a LEI fixar;",
+                    pagina: "27",
+                    justificativa: "O direito autoral é transmissível aos herdeiros. No entanto, a Constituição não estabelece um prazo fixo para essa transmissão, delegando à lei a tarefa de fixar por quanto tempo os herdeiros poderão gozar desse direito após a morte do autor."
+                }
+            },
+            {
+                questionNumber: 129,
+                question: "A sucessão de bens de estrangeiros situados no País será regulada pela lei brasileira em benefício do cônjuge ou dos filhos brasileiros, sempre que:",
+                options: [
+                    "A lei pessoal do falecido for menos favorável a eles.",
+                    "Não houver testamento deixado pelo falecido.",
+                    "Os herdeiros residirem no Brasil.",
+                    "A lei pessoal do falecido for omissa.",
+                    "O falecido não tiver herdeiros em seu país de origem.",
+                    "Houver expressa concordância dos herdeiros estrangeiros."
+                ],
+                correctAnswer: 0,
+                feedback: {
+                    letra: "A",
+                    artigo: "Art. 5º, XXXI, da Constituição Federal.",
+                    transcricao: `<b>XXXI -</b> A sucessão de bens de ESTRANGEIROS situados no País será regulada pela lei brasileira em benefício do cônjuge ou dos filhos brasileiros, SEMPRE QUE não lhes seja mais favorável a lei pessoal do "de cujus";`,
+                    pagina: "28",
+                    justificativa: "A regra é aplicar a lei brasileira na sucessão de bens de estrangeiros no Brasil, para beneficiar o cônjuge ou filhos brasileiros. No entanto, a lei pessoal do falecido (a lei de seu país de origem) será aplicada se ela for mais favorável aos herdeiros brasileiros."
+                }
+            },
+            {
+                questionNumber: 130,
+                question: "O Estado promoverá, na forma da lei, a defesa do consumidor. Este é um direito fundamental previsto no Art. 5º, inciso:",
+                options: ["XXX.", "XXXI.", "XXXII.", "XXXIII.", "XXXIV.", "LXXIV."],
+                correctAnswer: 2,
+                feedback: {
+                    letra: "C",
+                    artigo: "Art. 5º, XXXII, da Constituição Federal.",
+                    transcricao: "<b>XXXII -</b> O ESTADO promoverá, na forma da LEI, a defesa do consumidor ;",
+                    pagina: "29",
+                    justificativa: "A determinação de que o Estado deve promover a defesa do consumidor, na forma da lei, é um direito fundamental previsto no inciso XXXII do Artigo 5º."
+                }
+            },
+            {
+                questionNumber: 131,
+                question: "A lei só poderá restringir a publicidade dos atos processuais quando a defesa da intimidade ou o interesse social o exigirem. Esta norma, que equilibra o princípio da publicidade com outros valores constitucionais, está no Art. 5º, inciso:",
+                options: ["LV.", "LVI.", "LX.", "LXI.", "XXXV.", "LIV."],
+                correctAnswer: 2,
+                feedback: {
+                    letra: "C",
+                    artigo: "Art. 5º, LX, da Constituição Federal.",
+                    transcricao: "<b>LX</b> A LEI só poderá restringir a publicidade dos atos processuais QUANDO a defesa da intimidade ou o interesse social o exigirem;",
+                    pagina: "43",
+                    justificativa: "A regra geral é a publicidade dos atos processuais. A restrição a essa publicidade (sigilo) é uma exceção e, conforme o inciso LX do Art. 5º, só pode ocorrer quando for para proteger a intimidade ou quando o interesse social assim exigir."
+                }
+            },
+            {
+                questionNumber: 132,
+                question: "Ninguém será preso senão em flagrante delito ou por ordem escrita e fundamentada de autoridade judiciária competente, salvo nos casos de transgressão militar ou crime propriamente militar, definidos em lei. Esta é uma das principais garantias penais, prevista no Art. 5º, inciso:",
+                options: ["LXI.", "LXII.", "LXIII.", "LXV.", "LVII.", "LIII."],
+                correctAnswer: 0,
+                feedback: {
+                    letra: "A",
+                    artigo: "Art. 5º, LXI, da Constituição Federal.",
+                    transcricao: "<b>LXI -</b> NINGUÉM será preso senão em flagrante delito OU por ordem escrita e fundamentada de autoridade JUDICIÁRIA competente, SALVO nos casos de transgressão militar ou crime propriamente militar, definidos em LEI;",
+                    pagina: "44",
+                    justificativa: "Esta importante garantia penal, que estabelece as condições para a prisão de uma pessoa, está prevista no inciso LXI do Artigo 5º."
+                }
+            },
+            {
+                questionNumber: 133,
+                question: "O preso tem direito à identificação dos responsáveis por sua prisão ou por seu interrogatório policial. Esta garantia está expressa no Art. 5º, inciso:",
+                options: ["LXII.", "LXIII.", "LXIV.", "LXV.", "LXVI.", "LXI."],
+                correctAnswer: 2,
+                feedback: {
+                    letra: "C",
+                    artigo: "Art. 5º, LXIV, da Constituição Federal.",
+                    transcricao: "<b>LXIV</b> O preso tem direito à identificação dos responsáveis por sua prisão ou por seu interrogatório policial;",
+                    pagina: "45",
+                    justificativa: "A garantia de que o preso tem o direito de saber quem são os responsáveis por sua prisão e interrogatório está expressa no inciso LXIV do Artigo 5º."
+                }
+            },
+            {
+                questionNumber: 134,
+                question: "A prisão ilegal será imediatamente relaxada pela autoridade judiciária. Esta determinação constitucional, que visa coibir prisões arbitrárias, está contida no Art. 5º, inciso:",
+                options: ["LXIV.", "LXV.", "LXVI.", "LXVII.", "LXVIII.", "LXI."],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 5º, LXV, da Constituição Federal.",
+                    transcricao: "<b>LXV -</b> A prisão ilegal será IMEDIATAMENTE relaxada pela autoridade JUDICIÁRIA;",
+                    pagina: "45",
+                    justificativa: "A determinação de que toda prisão ilegal deve ser imediatamente relaxada (liberada) pela autoridade judiciária (e não policial) está contida no inciso LXV do Artigo 5º."
+                }
+            },
+            {
+                questionNumber: 135,
+                question: "O Estado indenizará o condenado por erro judiciário, assim como o que ficar preso além do tempo fixado na sentença. Esta norma de responsabilidade civil do Estado está prevista no Art. 5º, inciso:",
+                options: ["LXXII.", "LXXIII.", "LXXIV.", "LXXV.", "LXXVI.", "LVI."],
+                correctAnswer: 3,
+                feedback: {
+                    letra: "D",
+                    artigo: "Art. 5º, LXXV, da Constituição Federal.",
+                    transcricao: "<b>LXXV -</b> O ESTADO indenizará o condenado por ERRO JUDICIÁRIO, assim como o que ficar preso além do tempo fixado na sentença;",
+                    pagina: "53",
+                    justificativa: "O dever do Estado de indenizar em caso de erro judiciário ou de prisão além do tempo determinado na sentença é uma norma de responsabilidade civil do Estado, prevista no inciso LXXV do Artigo 5º."
+                }
+            },
+            {
+                questionNumber: 136,
+                question: "A razoável duração do processo e os meios que garantam a celeridade de sua tramitação são assegurados a todos, no âmbito judicial e administrativo. Este princípio foi incluído na Constituição e está no Art. 5º, inciso:",
+                options: ["LXXV.", "LXXVI.", "LXXVII.", "LXXVIII.", "LXXIX.", "LIV."],
+                correctAnswer: 3,
+                feedback: {
+                    letra: "D",
+                    artigo: "Art. 5º, LXXVIII, da Constituição Federal.",
+                    transcricao: "<b>LXXVIII -</b> A TODOS, no âmbito judicial e administrativo, são assegurados a razoável duração do processo e os meios que garantam a celeridade de sua tramitação.",
+                    pagina: "54",
+                    justificativa: "O princípio da celeridade processual, que garante a todos a razoável duração do processo tanto na esfera judicial quanto na administrativa, foi incluído na Constituição pela Emenda Constitucional nº 45/2004 e está no inciso LXXVIII do Art. 5º."
+                }
+            },
+            {
+                questionNumber: 137,
+                question: "O Brasil se submete à jurisdição de Tribunal Penal Internacional a cuja criação tenha manifestado adesão. Esta disposição sobre a cooperação jurídica internacional em matéria penal está no:",
+                options: ["Art. 5º, § 2º.", "Art. 5º, § 3º.", "Art. 5º, § 4º.", "Art. 12, § 1º.", "Art. 4º, parágrafo único.", "Art. 1º, parágrafo único."],
+                correctAnswer: 2,
+                feedback: {
+                    letra: "C",
+                    artigo: "Art. 5º, § 4º, da Constituição Federal.",
+                    transcricao: "<b>§ 4º</b> O Brasil SE SUBMETE à jurisdição de Tribunal Penal Internacional a cuja criação TENHA manifestado adesão.",
+                    pagina: "57",
+                    justificativa: "A norma que estabelece a submissão do Brasil à jurisdição do Tribunal Penal Internacional (TPI), como o criado pelo Estatuto de Roma, está prevista no § 4º do Artigo 5º."
+                }
+            },
+            {
+                questionNumber: 138,
+                question: "A proteção do mercado de trabalho da mulher, mediante incentivos específicos, nos termos da lei, é um direito previsto no Art. 7º, XX. Conforme o material de estudo, este é o único direito do Art. 7º que se estende:",
+                options: [
+                    "Apenas aos trabalhadores domésticos.",
+                    "Apenas aos servidores públicos.",
+                    "Aos trabalhadores domésticos e aos servidores públicos.",
+                    "A nenhuma das duas categorias, sendo restrito aos trabalhadores da iniciativa privada.",
+                    "Apenas às trabalhadoras rurais.",
+                    "Apenas às mulheres em cargos de chefia."
+                ],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 7º, XX, c/c Art. 39, § 3º, e Art. 7º, parágrafo único, da Constituição Federal.",
+                    transcricao: "A justificativa deriva da análise conjunta dos artigos que estendem os direitos.",
+                    pagina: "15",
+                    justificativa: "A proteção do mercado de trabalho da mulher (Art. 7º, XX) é um direito que, segundo a lista do Art. 39, § 3º, é estendido aos servidores públicos. No entanto, ele não está na lista do parágrafo único do Art. 7º, que trata dos direitos estendidos aos empregados domésticos. O material de estudo destaca que este é o único direito do Art. 7º que se estende apenas aos servidores públicos."
+                }
+            },
+            {
+                questionNumber: 139,
+                question: "A autonomia gerencial, orçamentária e financeira dos órgãos e entidades da administração direta e indireta poderá ser ampliada mediante um instrumento específico, que tem por objeto a fixação de metas de desempenho para o órgão ou entidade. Conforme o Art. 37, § 8º, esse instrumento é o:",
+                options: [
+                    "Termo de ajustamento de conduta.",
+                    "Contrato de gestão.",
+                    "Convênio de cooperação técnica.",
+                    "Acordo de leniência.",
+                    "Decreto de organização administrativa.",
+                    "Plano diretor estratégico."
+                ],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 37, § 8º, da Constituição Federal.",
+                    transcricao: `<b>§ 8º</b> A AUTONOMIA gerencial, orçamentária e financeira dos órgãos e entidades da administração direta e indireta PODERÁ ser ampliada mediante CONTRATO, a ser firmado entre seus administradores e o poder público, que tenha por objeto a fixação de metas de desempenho para o órgão ou entidade...`,
+                    pagina: "21",
+                    justificativa: "O instrumento previsto na Constituição para ampliar a autonomia dos órgãos e entidades públicas, mediante a fixação de metas de desempenho, é o contrato de gestão."
+                }
+            },
+            {
+                questionNumber: 140,
+                question: "A aposentadoria concedida com a utilização de tempo de contribuição decorrente de cargo, emprego ou função pública acarretará o rompimento do vínculo que gerou o referido tempo de contribuição. Esta regra está prevista no:",
+                options: ["Art. 37, § 10.", "Art. 37, § 14.", "Art. 40, § 6º.", "Art. 40, § 9º.", "Art. 41, § 1º.", "Art. 39, § 9º."],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 37, § 14, da Constituição Federal.",
+                    transcricao: "<b>§ 14.</b> A aposentadoria CONCEDIDA com a utilização de TEMPO DE CONTRIBUIÇÃO decorrente de cargo, emprego ou função pública, INCLUSIVE do Regime Geral de Previdência Social, ACARRETARÁ o ROMPIMENTO do vínculo que gerou o referido TEMPO DE CONTRIBUIÇÃO.",
+                    pagina: "26",
+                    justificativa: "A regra que determina o rompimento automático do vínculo de trabalho quando o servidor se aposenta utilizando o tempo de contribuição daquele vínculo está expressa no § 14 do Artigo 37."
+                }
+            },
+            {
+                questionNumber: 141,
+                question: "É vedada a complementação de aposentadorias de servidores públicos e de pensões por morte a seus dependentes, exceto em duas situações. Uma delas é quando a complementação for decorrente do regime de previdência complementar, e a outra é quando:",
+                options: [
+                    "O servidor tiver mais de 35 anos de contribuição.",
+                    "For prevista em lei que extinga regime próprio de previdência social.",
+                    "O servidor se aposentar por invalidez decorrente de acidente de trabalho.",
+                    "A pensão for destinada a dependente com deficiência grave.",
+                    "For autorizada por decisão judicial transitada em julgado.",
+                    "O servidor tiver ocupado cargo em comissão por mais de 10 anos."
+                ],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 37, § 15, da Constituição Federal.",
+                    transcricao: "<b>§ 15.</b> É VEDADA a COMPLEMENTAÇÃO de aposentadorias de servidores públicos e de pensões por morte a seus dependentes que não seja decorrente do disposto nos §§ 14 a 16 do art. 40 OU que não seja prevista em lei que extinga regime próprio de previdência social.",
+                    pagina: "28",
+                    justificativa: "A regra é a vedação da complementação de aposentadorias e pensões. As exceções são: 1) quando for decorrente do regime de previdência complementar; ou 2) quando for prevista em uma lei que extinga um regime próprio de previdência social."
+                }
+            },
+            {
+                questionNumber: 142,
+                question: "Os órgãos e entidades da administração pública devem realizar avaliação das políticas públicas, inclusive com divulgação do objeto a ser avaliado e dos resultados alcançados, na forma da lei. Esta obrigação de transparência e eficiência está contida no:",
+                options: ["Art. 37, § 1º.", "Art. 37, § 8º.", "Art. 37, § 16.", "Art. 39, § 2º.", "Art. 41, § 4º.", "Art. 5º, XXXIII."],
+                correctAnswer: 2,
+                feedback: {
+                    letra: "C",
+                    artigo: "Art. 37, § 16, da Constituição Federal.",
+                    transcricao: "<b>§ 16.</b> Os órgãos e entidades da administração pública, individual OU conjuntamente, DEVEM realizar avaliação das políticas públicas, inclusive com divulgação do objeto a ser avaliado e dos resultados alcançados, na forma da lei.",
+                    pagina: "28",
+                    justificativa: "A obrigação dos órgãos e entidades públicas de avaliar as políticas públicas e divulgar seus resultados está prevista no § 16 do Artigo 37, reforçando os princípios da eficiência e da transparência."
+                }
+            },
+            {
+                questionNumber: 143,
+                question: "Um servidor público titular de cargo efetivo, segurado de regime próprio de previdência social, é eleito para o cargo de Prefeito. Durante o mandato, ele permanecerá filiado:",
+                options: [
+                    "Ao Regime Geral de Previdência Social, obrigatoriamente.",
+                    "Ao regime próprio de previdência social do ente federativo de origem.",
+                    "Ao regime próprio de previdência social do município onde exerce o mandato de Prefeito.",
+                    "A ambos os regimes, com contribuição facultativa para o de origem.",
+                    "A nenhum regime, ficando sua contribuição suspensa durante o mandato.",
+                    "A um regime de previdência complementar, exclusivamente."
+                ],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 38, V, da Constituição Federal.",
+                    transcricao: "<b>V -</b> Na hipótese de ser segurado de REGIME PRÓPRIO de previdência social, permanecerá filiado a ESSE regime, no ente federativo de origem.",
+                    pagina: "29",
+                    justificativa: "Quando um servidor público efetivo (que é segurado de um Regime Próprio - RPPS) é eleito para um mandato eletivo, ele não migra para o Regime Geral (RGPS). Ele permanece filiado ao seu regime próprio de previdência original, do seu ente federativo de origem."
+                }
+            },
+            {
+                questionNumber: 144,
+                question: "A fixação dos padrões de vencimento e dos demais componentes do sistema remuneratório dos servidores públicos organizados em carreira observará a natureza, o grau de responsabilidade e a complexidade dos cargos, os requisitos para a investidura e:",
+                options: [
+                    "O tempo de serviço do servidor.",
+                    "As peculiaridades dos cargos.",
+                    "A avaliação de desempenho individual.",
+                    "A dotação orçamentária do órgão.",
+                    "O nível de escolaridade do servidor.",
+                    "A negociação com o sindicato da categoria."
+                ],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 39, § 1º, III, da Constituição Federal.",
+                    transcricao: "<b>§ 1º</b> A FIXAÇÃO dos PADRÕES de vencimento e dos demais componentes do SISTEMA REMUNERATÓRIO OBSERVARÁ: [...] III - As peculiaridades dos cargos.",
+                    pagina: "32",
+                    justificativa: "O § 1º do Art. 39 lista os critérios a serem observados na fixação da remuneração dos servidores de carreira. Além da natureza, grau de responsabilidade, complexidade e requisitos para a investidura, o inciso III menciona as 'peculiaridades dos cargos'."
+                }
+            },
+            {
+                questionNumber: 145,
+                question: "Um servidor público abrangido por regime próprio de previdência social será aposentado por incapacidade permanente para o trabalho quando insuscetível de readaptação. Nessa hipótese, será obrigatória a realização de:",
+                options: [
+                    "Nova perícia médica a cada 5 anos.",
+                    "Avaliações periódicas para verificação da continuidade das condições que ensejaram a concessão da aposentadoria.",
+                    "Um curso de reabilitação profissional, a critério da administração.",
+                    "Uma única avaliação final, que torna a aposentadoria definitiva.",
+                    "Avaliações anuais, apenas nos primeiros 5 anos de aposentadoria.",
+                    "Nenhuma avaliação, pois a aposentadoria por incapacidade é irreversível."
+                ],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 40, § 1º, I, da Constituição Federal.",
+                    transcricao: "<b>I -</b> Por INCAPACIDADE PERMANENTE para o trabalho, no cargo em que estiver investido, QUANDO insuscetível de readaptação, hipótese em que será OBRIGATÓRIA a realização de AVALIAÇÕES PERIÓDICAS para verificação da continuidade das condições que ensejaram a concessão da aposentadoria, na forma de LEI do respectivo ENTE federativo;",
+                    pagina: "38",
+                    justificativa: "No caso de aposentadoria por incapacidade permanente, quando o servidor não pode ser readaptado, a Constituição torna obrigatória a realização de avaliações periódicas. O objetivo é verificar se as condições que levaram à aposentadoria ainda persistem."
+                }
+            },
+            {
+                questionNumber: 146,
+                question: "A lei não poderá estabelecer qualquer forma de contagem de tempo de contribuição fictício. Esta vedação, que visa garantir o equilíbrio atuarial dos regimes de previdência, está expressa no:",
+                options: ["Art. 40, § 9º.", "Art. 40, § 10.", "Art. 40, § 12.", "Art. 201, § 9º.", "Art. 37, § 14.", "Art. 41, § 3º."],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 40, § 10, da Constituição Federal.",
+                    transcricao: "<b>§ 10.</b> A LEI NÃO PODERÁ estabelecer qualquer forma de contagem de TEMPO DE CONTRIBUIÇÃO FICTÍCIO.",
+                    pagina: "45",
+                    justificativa: "A vedação expressa à contagem de tempo de contribuição fictício (tempo que não foi efetivamente trabalhado e contribuído) para fins previdenciários está contida no § 10 do Artigo 40."
+                }
+            },
+            {
+                questionNumber: 147,
+                question: "A Constituição veda a existência de mais de um regime próprio de previdência social e de mais de uma unidade gestora do respectivo regime em cada ente federativo. Essa regra abrange:",
+                options: [
+                    "Apenas a União e os Estados.",
+                    "Apenas os Municípios com mais de 100.000 habitantes.",
+                    "Todos os entes federativos, ressalvado o disposto no art. 142, § 3º, X.",
+                    "Apenas a administração direta, não se aplicando às autarquias e fundações.",
+                    "Apenas o Poder Executivo de cada ente.",
+                    "A União, os Estados e o Distrito Federal, excluindo os Municípios."
+                ],
+                correctAnswer: 2,
+                feedback: {
+                    letra: "C",
+                    artigo: "Art. 40, § 20, da Constituição Federal.",
+                    transcricao: `<b>§ 20.</b> É VEDADA a existência de MAIS DE UM REGIME PRÓPRIO de previdência social e de MAIS DE UM ÓRGÃO ou ENTIDADE GESTORA desse regime em cada ente federativo, ABRANGIDOS todos os poderes, órgãos e entidades autárquicas e fundacionais, que serão responsáveis pelo seu financiamento, observados os critérios, os parâmetros e a natureza jurídica definidos na LEI COMPLEMENTAR de que trata o § 22.`,
+                    pagina: "52",
+                    justificativa: "O § 20 estabelece o princípio da unidade de regime e de gestão previdenciária para cada ente federativo (União, cada Estado, DF e cada Município). Essa regra abrange todos os poderes e entidades do ente, mas a Constituição faz uma ressalva para o regime de previdência dos militares, previsto no art. 142, § 3º, X."
+                }
+            },
+            {
+                questionNumber: 148,
+                question: "A lei complementar federal estabelecerá, para os regimes próprios de previdência social que já existem, normas gerais de organização, funcionamento e responsabilidade em sua gestão, dispondo, entre outros, sobre:",
+                options: [
+                    "A fixação das alíquotas de contribuição de cada ente federativo.",
+                    "Os requisitos para a extinção do regime e migração para o RGPS.",
+                    "O rol de cargos que terão direito a aposentadoria especial.",
+                    "A idade mínima para aposentadoria, que será uniforme para todo o país.",
+                    "A criação de regimes de capitalização individual.",
+                    "A gestão dos fundos de previdência por instituições financeiras privadas."
+                ],
+                correctAnswer: 1,
+                feedback: {
+                    letra: "B",
+                    artigo: "Art. 40, § 22, I, da Constituição Federal.",
+                    transcricao: "<b>I -</b> Requisitos para sua extinção e consequente migração para o Regime Geral de Previdência Social;",
+                    pagina: "53",
+                    justificativa: "O § 22 do Art. 40 determina que uma lei complementar federal estabelecerá normas gerais para os regimes próprios já existentes. Dentre os aspectos que essa lei deve abordar, o inciso I menciona os requisitos para a extinção de um RPPS e a consequente migração de seus segurados para o RGPS."
+                }
+            },
+            {
+                questionNumber: 149,
+                question: "A Constituição Federal estabelece que os Estados, o Distrito Federal e os Municípios poderão ter símbolos próprios. Esta permissão está contida no:",
+                options: ["Art. 1º, parágrafo único.", "Art. 13, § 1º.", "Art. 13, § 2º.", "Art. 18, § 1º.", "Art. 25, § 1º.", "Art. 29, caput."],
+                correctAnswer: 2,
+                feedback: {
+                    letra: "C",
+                    artigo: "Art. 13, § 2º, da Constituição Federal.",
+                    transcricao: "<b>§ 2º</b> Os Estados, o Distrito Federal e os Municípios PODERÃO ter SÍMBOLOS PRÓPRIOS.",
+                    pagina: "14",
+                    justificativa: "Enquanto o § 1º do Art. 13 define os símbolos da República Federativa do Brasil, o § 2º autoriza que os demais entes federativos (Estados, DF e Municípios) também possam ter seus próprios símbolos, como bandeiras e hinos."
+                }
+            },
+            {
+                questionNumber: 150,
+                question: "Jonas, servidor público estável, foi demitido após processo administrativo disciplinar. Anos depois, uma sentença judicial transitada em julgado invalidou a demissão. A vaga de Jonas foi ocupada por Lucas, que também já era estável. Com a reintegração de Jonas, Lucas, nos termos do Art. 41, § 2º, da Constituição, será:",
+                options: [
+                    "Exonerado e terá direito a uma indenização correspondente a um ano de remuneração.",
+                    "Mantido no cargo, e Jonas ficará em disponibilidade com remuneração integral.",
+                    "Reconduzido ao seu cargo de origem, sem direito a indenização.",
+                    "Aposentado com proventos proporcionais, para resolver o impasse.",
+                    "Transferido para outro Poder, mantendo a mesma remuneração.",
+                    "Reconduzido ao cargo de origem, com direito a indenização por danos materiais."
+                ],
+                correctAnswer: 2,
+                feedback: {
+                    letra: "C",
+                    artigo: "Art. 41, § 2º, da Constituição Federal.",
+                    transcricao: `<b>§ 2º</b> INVALIDADA por sentença judicial a demissão do servidor estável, será ele REINTEGRADO, e o eventual ocupante da vaga, se estável, RECONDUZIDO ao cargo de origem, SEM direito a indenização, APROVEITADO em outro cargo ou posto em DISPONIBILIDADE com remuneração PROPORCIONAL ao TEMPO DE SERVIÇO.`,
+                    pagina: "55",
+                    justificativa: "Com a reintegração de Jonas (o servidor demitido ilegalmente), o servidor estável que ocupava a vaga (Lucas) deve ser, prioritariamente, reconduzido ao seu cargo de origem. Essa recondução ocorre sem direito a indenização. As opções de aproveitamento em outro cargo ou disponibilidade são secundárias, caso a recondução não seja possível."
+                }
+            }
+        ];
+
+        const quizContainer = document.getElementById('quiz');
+        let userAnswers = new Array(quizData.length).fill(null);
+        let score = 0;
+
+        function renderQuiz() {
+            quizContainer.innerHTML = '';
+            quizData.forEach((q, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question-card';
+                questionElement.id = `question-${index}`;
+
+                let optionsHTML = '';
+                q.options.forEach((option, i) => {
+                    const optionLetter = String.fromCharCode(65 + i);
+                    optionsHTML += `
+                        <button class="option-btn" onclick="selectAnswer(${index}, ${i})">
+                            <span class="font-bold mr-3">${optionLetter})</span>
+                            <span>${option}</span>
+                        </button>
+                    `;
+                });
+
+                questionElement.innerHTML = `
+                    <h2 class="text-xl font-semibold mb-4">${q.questionNumber}. ${q.question}</h2>
+                    <div id="options-${index}">${optionsHTML}</div>
+                    <div id="feedback-${index}" class="hidden"></div>
+                `;
+                quizContainer.appendChild(questionElement);
+            });
+        }
+
+        function selectAnswer(questionIndex, optionIndex) {
+            if (userAnswers[questionIndex] !== null) return; 
+
+            userAnswers[questionIndex] = optionIndex;
+            const question = quizData[questionIndex];
+            const isCorrect = optionIndex === question.correctAnswer;
+            
+            if (isCorrect) {
+                score++;
+            }
+
+            showFeedback(questionIndex, isCorrect);
+            checkCompletion();
+        }
+
+        function showFeedback(questionIndex, isCorrect) {
+            const questionData = quizData[questionIndex];
+            const optionsContainer = document.getElementById(`options-${questionIndex}`);
+            const feedbackContainer = document.getElementById(`feedback-${questionIndex}`);
+            const optionButtons = optionsContainer.getElementsByTagName('button');
+
+            for (let i = 0; i < optionButtons.length; i++) {
+                optionButtons[i].disabled = true;
+                if (i === questionData.correctAnswer) {
+                    optionButtons[i].classList.add('correct');
+                } else if (i === userAnswers[questionIndex]) {
+                     optionButtons[i].classList.add('incorrect');
+                }
+            }
+
+            feedbackContainer.innerHTML = `
+                <div class="feedback correct-feedback">
+                    <p class="font-bold text-green-800 mb-2">Resposta Correta:</p>
+                    <p><b>(1) Letra Correta:</b> ${questionData.feedback.letra}</p>
+                    <p><b>(2) Artigo de Lei:</b> ${questionData.feedback.artigo}</p>
+                    <p class="mt-2"><b>(3) Transcrição do Artigo:</b><br> ${questionData.feedback.transcricao}</p>
+                    <p class="mt-2"><b>(4) Página Correta:</b> ${questionData.feedback.pagina}</p>
+                    <p class="mt-2"><b>(5) Justificativa:</b><br> ${questionData.feedback.justificativa}</p>
+                </div>
+            `;
+            feedbackContainer.classList.remove('hidden');
+        }
+
+        function checkCompletion() {
+            const allAnswered = userAnswers.every(answer => answer !== null);
+            if (allAnswered) {
+                showResults();
+            }
+        }
+        
+        function showResults() {
+            const totalQuestions = quizData.length;
+            const correctCount = score;
+            const incorrectCount = totalQuestions - score;
+            const percentage = Math.round((correctCount / totalQuestions) * 100);
+
+            document.getElementById('correct-count').innerText = correctCount;
+            document.getElementById('incorrect-count').innerText = incorrectCount;
+            document.getElementById('percentage').innerText = `${percentage}%`;
+            
+            document.getElementById('results-container').classList.remove('hidden');
+            document.getElementById('results-container').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function restartQuiz() {
+            userAnswers.fill(null);
+            score = 0;
+            document.getElementById('results-container').classList.add('hidden');
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initial render
+        renderQuiz();
+    </script>
+</body>
+</html>
